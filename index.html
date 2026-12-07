@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vetri Karthikeyan — Software Engineer &amp; Full-Stack Developer</title>
+<meta name="description" content="Vetri Karthikeyan, Software Engineer and Full-Stack Developer in Coimbatore, India. C#, ASP.NET Core, React.js and SQL Server. Creator of the Layera React library.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0D0C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F5F2" media="(prefers-color-scheme: light)">
+<style>
+/* =====================================================================
+   1. TOKENS  (dark-first; light theme via prefers-color-scheme)
+   ===================================================================== */
+@property --p     { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --cover { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+:root {
+  color-scheme: dark light;
+
+  /* Color — dark (default) */
+  --c-surface: #0B0D0C;
+  --c-surface-2: #131715;
+  --c-raised: #191E1B;
+  --c-glass: rgb(25 30 27 / 0.68);
+  --c-glass-strong: rgb(25 30 27 / 0.94);
+  --c-text: #E8ECE9;
+  --c-text-muted: #A3ABA6;
+  --c-accent-1: #4ADE80;
+  --c-accent-2: #F5B83D;
+  --c-accent-1-soft: rgb(74 222 128 / 0.13);
+  --c-accent-2-soft: rgb(245 184 61 / 0.13);
+  --c-border: rgb(232 236 233 / 0.11);
+  --c-border-strong: #7E8781;
+  --c-focus: #8AB4FF;
+  --c-on-ink: var(--c-surface);
+  --c-on-accent: #0B0D0C;
+  --c-mesh-1: rgb(74 222 128 / 0.11);
+  --c-mesh-2: rgb(245 184 61 / 0.08);
+  --c-mesh-3: rgb(232 236 233 / 0.04);
+  --c-grid-line: rgb(232 236 233 / 0.04);
+  --c-scrim: rgb(0 0 0 / 0.55);
+  --grain-opacity: 0.08;
+
+  /* Type — two system families, no downloads */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  --fs--1: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --fs-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-1: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --fs-2: clamp(1.375rem, 1.2rem + 0.9vw, 2rem);
+  --fs-3: clamp(1.75rem, 1.35rem + 2vw, 3.25rem);
+  --fs-4: clamp(2.25rem, 1.5rem + 3.8vw, 5.25rem);
+  --fs-display: clamp(2.75rem, 1.2rem + 7vw, 9.5rem);
+  --lh-tight: 0.92;
+  --lh-snug: 1.15;
+  --lh-body: 1.6;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --fw-black: 800;
+  --ls-tight: -0.045em;
+  --ls-snug: -0.02em;
+  --ls-wide: 0.14em;
+  --measure: 62ch;
+
+  /* Spacing — 8px scale (4px half-step) */
+  --sp-half: 0.25rem;
+  --sp-1: 0.5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.5rem;
+  --sp-4: 2rem;
+  --sp-5: 2.5rem;
+  --sp-6: 3rem;
+  --sp-8: 4rem;
+  --sp-10: 5rem;
+  --sp-12: 6rem;
+  --sp-16: 8rem;
+  --section-pad: clamp(var(--sp-10), 10vw, var(--sp-16));
+  --gutter: clamp(var(--sp-2), 4vw, var(--sp-6));
+  --container: 80rem;
+  --header-h: 4rem;
+  --target: 2.75rem;
+  --grid-cell: 3rem;
+
+  /* Radii */
+  --r-sm: 0.375rem;
+  --r-md: 0.75rem;
+  --r-lg: 1.5rem;
+  --r-full: 999px;
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 6px rgb(0 0 0 / 0.3);
+  --shadow-2: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35), 0 24px 48px -12px rgb(0 0 0 / 0.5);
+  --shadow-3: 0 2px 4px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.45), 0 48px 96px -24px rgb(0 0 0 / 0.6);
+  --glow: 0 0 0 1px var(--c-accent-1), 0 0 24px var(--c-accent-1-soft);
+
+  /* Glass */
+  --blur-md: 14px;
+  --blur-lg: 24px;
+
+  /* Motion */
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 720ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 3D */
+  --perspective: 75rem;
+  --depth-1: 2.5rem;
+  --depth-2: 5rem;
+  --depth-3: 8rem;
+  --tilt-max: 8;
+  --scene-tilt-x: 56deg;
+  --scene-tilt-z: -32deg;
+
+  /* Z-index layers */
+  --z-backdrop: -1;
+  --z-base: 0;
+  --z-raised: 1;
+  --z-header: 100;
+  --z-menu: 150;
+  --z-progress: 200;
+  --z-skip: 300;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --c-surface: #F3F5F2;
+    --c-surface-2: #E7EBE6;
+    --c-raised: #FBFCFA;
+    --c-glass: rgb(251 252 250 / 0.74);
+    --c-glass-strong: rgb(251 252 250 / 0.95);
+    --c-text: #111412;
+    --c-text-muted: #48504B;
+    --c-accent-1: #166534;
+    --c-accent-2: #92400E;
+    --c-accent-1-soft: rgb(22 101 52 / 0.11);
+    --c-accent-2-soft: rgb(146 64 14 / 0.1);
+    --c-border: rgb(17 20 18 / 0.12);
+    --c-border-strong: #6A726D;
+    --c-focus: #1A4FD6;
+    --c-on-accent: #FBFCFA;
+    --c-mesh-1: rgb(22 101 52 / 0.12);
+    --c-mesh-2: rgb(146 64 14 / 0.08);
+    --c-mesh-3: rgb(17 20 18 / 0.05);
+    --c-grid-line: rgb(17 20 18 / 0.05);
+    --c-scrim: rgb(17 20 18 / 0.35);
+    --grain-opacity: 0.06;
+    --shadow-1: 0 1px 2px rgb(17 20 18 / 0.06), 0 2px 6px rgb(17 20 18 / 0.05);
+    --shadow-2: 0 1px 2px rgb(17 20 18 / 0.06), 0 8px 24px rgb(17 20 18 / 0.08), 0 24px 48px -12px rgb(17 20 18 / 0.12);
+    --shadow-3: 0 2px 4px rgb(17 20 18 / 0.06), 0 16px 40px rgb(17 20 18 / 0.12), 0 48px 96px -24px rgb(17 20 18 / 0.24);
+  }
+}
+
+/* =====================================================================
+   2. BASE
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-block-start: var(--header-h); }
+body {
+  margin: 0;
+  min-block-size: 100svh;
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-0);
+  line-height: var(--lh-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, pre { margin: 0; }
+ul[class], ol[class] { list-style: none; padding: 0; }
+h1, h2, h3, h4 { line-height: var(--lh-snug); letter-spacing: var(--ls-snug); text-wrap: balance; }
+p { text-wrap: pretty; max-inline-size: var(--measure); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--c-accent-1); }
+code, pre { font-family: var(--font-mono); }
+:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 3px; border-radius: var(--r-sm); }
+::selection { background: var(--c-accent-1); color: var(--c-on-accent); }
+section[id], [id="main"] { scroll-margin-block-start: var(--header-h); }
+[hidden] { display: none !important; }
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px; block-size: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* =====================================================================
+   3. LAYOUT
+   ===================================================================== */
+.container { inline-size: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.section { position: relative; padding-block: var(--section-pad); }
+.section-head { display: grid; gap: var(--sp-2); margin-block-end: clamp(var(--sp-6), 6vw, var(--sp-10)); }
+.section-head__index {
+  font-family: var(--font-mono);
+  font-size: var(--fs--1);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-accent-1);
+}
+.section-head__index::before { content: ""; color: var(--c-text-muted); }
+.section-head__title { font-size: var(--fs-4); font-weight: var(--fw-black); letter-spacing: var(--ls-tight); line-height: var(--lh-tight); }
+.section-head__lede { font-size: var(--fs-1); color: var(--c-text-muted); }
+
+/* =====================================================================
+   4. COMPONENTS
+   ===================================================================== */
+
+/* --- Skip link --- */
+.skip-link {
+  position: fixed;
+  inset-block-start: var(--sp-1);
+  inset-inline-start: var(--sp-1);
+  z-index: var(--z-skip);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target);
+  padding: var(--sp-1) var(--sp-2);
+  background: var(--c-text);
+  color: var(--c-on-ink);
+  border-radius: var(--r-md);
+  font-weight: var(--fw-bold);
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* --- Scroll progress --- */
+.progress { position: fixed; inset-block-start: 0; inset-inline: 0; block-size: 3px; z-index: var(--z-progress); pointer-events: none; }
+.progress__bar {
+  display: block;
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--c-accent-1), var(--c-accent-2));
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll, 0));
+}
+
+/* --- Backdrop: mesh, engineering grid, parallax shapes, grain --- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-backdrop);
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(40% 35% at 88% 8%, var(--c-mesh-1), transparent 70%),
+    radial-gradient(45% 40% at 0% 65%, var(--c-mesh-2), transparent 70%),
+    radial-gradient(60% 50% at 60% 100%, var(--c-mesh-3), transparent 70%),
+    linear-gradient(var(--c-grid-line) 1px, transparent 1px) 0 0 / var(--grid-cell) var(--grid-cell),
+    linear-gradient(90deg, var(--c-grid-line) 1px, transparent 1px) 0 0 / var(--grid-cell) var(--grid-cell);
+}
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.shape {
+  position: absolute;
+  inset-block-start: var(--y);
+  inset-inline-start: var(--x);
+  inline-size: var(--size);
+  aspect-ratio: 1;
+  rotate: var(--spin, 0deg);
+}
+.shape--ring { border: 1.5px solid var(--c-accent-1); border-radius: var(--r-full); opacity: 0.3; }
+.shape--square { border: 1.5px solid var(--c-accent-2); border-radius: var(--r-md); opacity: 0.3; }
+.shape--brace {
+  aspect-ratio: auto;
+  font-family: var(--font-mono);
+  font-size: var(--size);
+  line-height: 1;
+  color: var(--c-text-muted);
+  opacity: 0.18;
+}
+.shape--dots { opacity: 0.35; background: radial-gradient(circle, var(--c-text-muted) 1.2px, transparent 1.6px) 0 0 / 14px 14px; }
+.shape--pill { aspect-ratio: 3 / 1; border-radius: var(--r-full); background: var(--c-accent-1-soft); }
+
+/* --- Header + nav --- */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-header);
+  block-size: var(--header-h);
+  background: var(--c-glass);
+  -webkit-backdrop-filter: blur(var(--blur-md)) saturate(1.2);
+  backdrop-filter: blur(var(--blur-md)) saturate(1.2);
+  border-block-end: 1px solid var(--c-border);
+}
+.site-header__inner { block-size: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.brand { display: inline-flex; align-items: center; gap: var(--sp-1); min-block-size: var(--target); text-decoration: none; font-weight: var(--fw-bold); letter-spacing: var(--ls-snug); }
+.brand__mark {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+  background: var(--c-accent-1);
+  color: var(--c-on-accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs--1);
+}
+.brand__name { display: none; }
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-block-size: var(--target);
+  min-inline-size: var(--target);
+  padding-inline: var(--sp-2);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-full);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+.nav-toggle__icon { inline-size: 1rem; block-size: 0.625rem; border-block: 2px solid currentColor; transition: transform var(--dur-fast) var(--ease-std); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__icon { transform: scaleY(0.4); }
+.nav { display: none; }
+.nav.is-open {
+  display: block;
+  position: fixed;
+  inset-block-start: var(--header-h);
+  inset-inline: 0;
+  z-index: var(--z-menu);
+  max-block-size: calc(100svh - var(--header-h));
+  overflow-y: auto;
+  padding: var(--sp-2) var(--gutter) var(--sp-4);
+  background: var(--c-raised);
+  border-block-end: 1px solid var(--c-border);
+  box-shadow: var(--shadow-3);
+}
+.nav__list { display: grid; gap: var(--sp-half); }
+.nav__link {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target);
+  padding-inline: var(--sp-2);
+  border-radius: var(--r-full);
+  text-decoration: none;
+  font-weight: var(--fw-medium);
+  color: var(--c-text-muted);
+  transition: color var(--dur-fast) var(--ease-std), background-color var(--dur-fast) var(--ease-std);
+}
+.nav__link:hover { color: var(--c-text); background: var(--c-accent-2-soft); }
+.nav__link[aria-current="true"] { color: var(--c-text); background: var(--c-accent-1-soft); }
+.nav__link[aria-current="true"]::before {
+  content: "";
+  inline-size: 0.375rem;
+  aspect-ratio: 1;
+  margin-inline-end: var(--sp-1);
+  border-radius: var(--r-full);
+  background: var(--c-accent-1);
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  min-block-size: calc(var(--target) + var(--sp-1));
+  padding-inline: var(--sp-3);
+  border-radius: var(--r-full);
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-std), background-color var(--dur-fast) var(--ease-std);
+}
+.btn--primary { background: var(--c-accent-1); color: var(--c-on-accent); box-shadow: var(--shadow-2); }
+.btn--primary:hover { transform: translateY(-2px); box-shadow: var(--glow); }
+.btn--ghost { border-color: var(--c-border-strong); color: var(--c-text); }
+.btn--ghost:hover { background: var(--c-accent-1-soft); }
+.btn--sm { min-block-size: var(--target); padding-inline: var(--sp-2); font-size: var(--fs--1); }
+.btn__arrow { transition: transform var(--dur-fast) var(--ease-out); }
+.btn:hover .btn__arrow { transform: translateX(3px); }
+
+/* --- Placeholder for data missing from the resume --- */
+.placeholder {
+  display: inline-block;
+  padding: 0 var(--sp-1);
+  border: 1px dashed var(--c-accent-2);
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--c-accent-2);
+}
+
+/* --- Chips --- */
+.chips { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.chip {
+  padding: var(--sp-half) var(--sp-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  font-size: var(--fs--1);
+}
+
+/* --- Code card --- */
+.code {
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  font-size: var(--fs--1);
+  line-height: var(--lh-body);
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 2;
+}
+.code .k { color: var(--c-accent-2); }
+.code .f { color: var(--c-accent-1); }
+.code .c { color: var(--c-text-muted); }
+
+/* --- Hero --- */
+.hero { position: relative; overflow-x: clip; }
+.hero__pin { display: grid; align-content: center; gap: var(--sp-4); padding-block: var(--sp-6); }
+.hero__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs--1);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+.hero__eyebrow span + span::before { content: "/"; margin-inline-end: var(--sp-2); color: var(--c-accent-1); }
+.hero__title { margin-block: var(--sp-2); font-size: var(--fs-display); font-weight: var(--fw-black); line-height: var(--lh-tight); letter-spacing: var(--ls-tight); }
+.hero__title-line { display: block; }
+.hero__title-line--accent { color: var(--c-accent-1); }
+.hero__role { font-size: var(--fs-2); font-weight: var(--fw-bold); letter-spacing: var(--ls-snug); }
+.hero__value { margin-block-start: var(--sp-2); font-size: var(--fs-1); color: var(--c-text-muted); max-inline-size: 36ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-block-start: var(--sp-4); }
+.hero__cue { display: flex; align-items: center; gap: var(--sp-2); margin-block-start: var(--sp-4); font-family: var(--font-mono); font-size: var(--fs--1); color: var(--c-text-muted); }
+.hero__cue::before { content: ""; inline-size: var(--sp-6); block-size: 1px; background: currentColor; flex: none; }
+.hero__scene { display: grid; place-items: center; min-block-size: 0; }
+
+/* --- 3D scene: a request travels UI → API → DB and back, then the stack locks --- */
+.scene { inline-size: min(100%, 32rem); perspective: var(--perspective); perspective-origin: 50% 25%; }
+.scene__stage {
+  --t: clamp(0, var(--p) / 0.55, 1);
+  --down: min(var(--t) * 2, 2 - var(--t) * 2);
+  --q: calc(1 - clamp(0, (var(--p) - 0.55) / 0.35, 1));
+  position: relative;
+  aspect-ratio: 4 / 3;
+  transform-style: preserve-3d;
+  transform:
+    rotateX(calc(var(--q) * var(--scene-tilt-x) + var(--ty, 0) * 1deg))
+    rotateY(calc(var(--tx, 0) * 1deg))
+    rotateZ(calc(var(--q) * var(--scene-tilt-z)))
+    scale(calc(0.84 + (1 - var(--q)) * 0.16));
+}
+.scene__layer { position: absolute; inset: 0; border-radius: var(--r-lg); transform-style: preserve-3d; }
+.scene__tag {
+  position: absolute;
+  inset-block-end: calc(var(--sp-3) * -1);
+  inset-inline-start: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs--1);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  opacity: var(--q);
+  white-space: nowrap;
+}
+.scene__layer--db {
+  transform: translateZ(calc(var(--q) * var(--depth-3) * -1));
+  opacity: var(--q);
+  filter: blur(calc(var(--q) * 1px));
+  border: 1.5px dashed var(--c-border-strong);
+}
+.scene__layer--api {
+  transform: translateZ(0);
+  opacity: var(--q);
+  border: 1.5px solid var(--c-accent-2);
+  background: var(--c-accent-2-soft);
+}
+.scene__layer--ui {
+  transform: translateZ(calc(var(--q) * var(--depth-3)));
+  background: var(--c-glass);
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  backdrop-filter: blur(var(--blur-md));
+  border: 1px solid var(--c-border);
+  box-shadow: var(--shadow-3);
+  opacity: calc(0.6 + (1 - var(--q)) * 0.4);
+}
+.scene__beam {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  inline-size: 2px;
+  block-size: calc(var(--depth-3) * 2);
+  margin-inline-start: -1px;
+  margin-block-start: calc(var(--depth-3) * -1);
+  background: repeating-linear-gradient(var(--c-accent-1) 0 6px, transparent 6px 12px);
+  transform: rotateX(90deg);
+  opacity: calc(var(--q) * 0.7);
+}
+.packet {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  display: grid;
+  transform: translate(-50%, -50%) translateZ(calc(var(--depth-3) * (1 - 2 * var(--down)) + 1.25rem));
+  opacity: var(--q);
+}
+.packet__label {
+  grid-area: 1 / 1;
+  padding: var(--sp-half) var(--sp-2);
+  border-radius: var(--r-full);
+  font-family: var(--font-mono);
+  font-size: var(--fs--1);
+  white-space: nowrap;
+  box-shadow: var(--glow);
+}
+.packet__label--req { background: var(--c-accent-1); color: var(--c-on-accent); opacity: clamp(0, (0.5 - var(--t)) * 12 + 0.5, 1); }
+.packet__label--res { background: var(--c-accent-2); color: var(--c-on-accent); opacity: clamp(0, (var(--t) - 0.5) * 12 + 0.5, 1); }
+
+/* Layer contents */
+.app { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; gap: 7%; padding: 7%; }
+.app__bar { display: flex; align-items: center; gap: 4%; }
+.app__logo { inline-size: 1.25rem; aspect-ratio: 1; border-radius: var(--r-sm); background: var(--c-accent-1); }
+.app__nav { flex: 0 0 13%; block-size: 0.5rem; border-radius: var(--r-full); background: var(--c-border-strong); opacity: 0.5; }
+.app__nav:first-of-type { margin-inline-start: auto; }
+.app__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6%; }
+.app__card { display: grid; grid-template-rows: 1fr auto auto; gap: 8%; padding: 8%; border-radius: var(--r-md); background: var(--c-surface-2); }
+.app__swatch { border-radius: var(--r-sm); background: var(--sw); min-block-size: 2rem; }
+.app__line { block-size: 0.4rem; border-radius: var(--r-full); background: var(--c-border-strong); opacity: 0.5; }
+.app__line--short { inline-size: 55%; background: var(--c-accent-1); opacity: 1; }
+.app__foot { display: flex; align-items: center; justify-content: space-between; gap: 6%; }
+.app__total { flex: 1; block-size: 0.6rem; border-radius: var(--r-full); background: var(--c-border-strong); opacity: 0.4; }
+.app__cta { inline-size: 32%; block-size: 1.6rem; border-radius: var(--r-full); background: var(--c-accent-1); }
+
+.api { position: absolute; inset: 0; display: grid; align-content: center; gap: var(--sp-1); padding: 8%; }
+.api__row { display: flex; align-items: center; gap: var(--sp-1); font-family: var(--font-mono); font-size: var(--fs--1); color: var(--c-text); white-space: nowrap; }
+.api__verb { min-inline-size: 3.25rem; padding: 0 var(--sp-1); border-radius: var(--r-sm); background: var(--c-accent-2); color: var(--c-on-accent); text-align: center; }
+
+.db { position: absolute; inset: 7%; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 3px; }
+.db__cell { border: 1px solid var(--c-border-strong); border-radius: 2px; opacity: 0.6; }
+.db__cell--head { background: var(--c-border-strong); }
+
+/* --- About --- */
+.about__grid { display: grid; gap: var(--sp-6); }
+.about__bio { font-size: var(--fs-1); line-height: var(--lh-body); max-inline-size: 60ch; }
+.about__bio strong { color: var(--c-accent-1); font-weight: var(--fw-bold); }
+.about__body { display: grid; gap: var(--sp-3); color: var(--c-text-muted); }
+.diff { display: grid; gap: var(--sp-2); margin-block-start: var(--sp-2); }
+.diff__item { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2); padding: var(--sp-3); border-radius: var(--r-lg); background: var(--c-glass); border: 1px solid var(--c-border); color: var(--c-text); }
+.diff__num { font-family: var(--font-mono); font-size: var(--fs--1); color: var(--c-accent-2); padding-block-start: var(--sp-half); }
+.diff__title { font-size: var(--fs-1); margin-block-end: var(--sp-half); }
+.diff__text { color: var(--c-text-muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--sp-2); margin-block-start: var(--sp-8); }
+.stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--sp-1); padding: var(--sp-3); border-block-start: 2px solid var(--c-text); }
+.stat__value { font-size: var(--fs-4); font-weight: var(--fw-black); letter-spacing: var(--ls-tight); line-height: var(--lh-tight); }
+.stat:nth-child(odd) .stat__value { color: var(--c-accent-1); }
+.stat__label { font-size: var(--fs--1); color: var(--c-text-muted); }
+
+/* --- Skills: grouped 3D cards --- */
+.skills__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--sp-3); perspective: var(--perspective); }
+.skill { transform-style: preserve-3d; }
+.skill__card {
+  position: relative;
+  block-size: 100%;
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-radius: var(--r-lg);
+  background: linear-gradient(160deg, var(--c-glass-strong), var(--c-glass));
+  border: 1px solid var(--c-border);
+  box-shadow: var(--shadow-2);
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--ry, 0) * 1deg)) rotateY(calc(var(--rx, 0) * 1deg));
+  transition: box-shadow var(--dur-base) var(--ease-std);
+}
+.skill__card:hover { box-shadow: var(--shadow-3); }
+.skill__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2); transform: translateZ(var(--depth-1)); }
+.skill__title { font-size: var(--fs-2); }
+.skill__index { font-family: var(--font-mono); font-size: var(--fs--1); color: var(--c-accent-1); }
+.skill:nth-child(even) .skill__index { color: var(--c-accent-2); }
+.skill .chips { transform: translateZ(calc(var(--depth-1) / 2)); }
+
+/* --- Selected work: stacked case studies --- */
+.cases { display: grid; gap: var(--sp-4); perspective: var(--perspective); }
+.case {
+  container-type: inline-size;
+  position: relative;
+  border-radius: var(--r-lg);
+  background: var(--c-raised);
+  border: 1px solid var(--c-border);
+  box-shadow: var(--shadow-3);
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--cover) * 0.06)) rotateX(calc(var(--cover) * 4deg));
+}
+.case::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--c-scrim); opacity: calc(var(--cover) * 0.9); pointer-events: none; }
+.case__inner { display: grid; gap: var(--sp-4); padding: clamp(var(--sp-3), 4vw, var(--sp-6)); }
+.case__figure {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  min-block-size: 12rem;
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: radial-gradient(80% 90% at 100% 0%, var(--case-tint), transparent 70%), var(--c-surface-2);
+}
+.case--1 { --case-tint: var(--c-accent-2-soft); }
+.case--2 { --case-tint: var(--c-accent-1-soft); }
+.case__metric { position: relative; font-size: var(--fs-2); font-weight: var(--fw-black); letter-spacing: var(--ls-tight); line-height: var(--lh-snug); }
+.case__caption { position: relative; font-size: var(--fs--1); color: var(--c-text-muted); max-inline-size: 48ch; }
+.case__modules { position: relative; display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.case__meta { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); font-family: var(--font-mono); font-size: var(--fs--1); color: var(--c-text-muted); }
+.case__num { color: var(--c-accent-1); }
+.case__title { font-size: var(--fs-3); font-weight: var(--fw-black); letter-spacing: var(--ls-tight); margin-block: var(--sp-1) var(--sp-3); }
+.case__facts { display: grid; gap: var(--sp-2); }
+.case__fact { display: grid; gap: var(--sp-half); padding-block-start: var(--sp-2); border-block-start: 1px solid var(--c-border); }
+.case__fact dt { font-family: var(--font-mono); font-size: var(--fs--1); letter-spacing: var(--ls-wide); text-transform: uppercase; color: var(--c-accent-2); }
+.case__fact dd { color: var(--c-text-muted); }
+.case__fact ul { padding-inline-start: var(--sp-2); }
+.case__links { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-block-start: var(--sp-3); }
+
+/* --- Layera live demo --- */
+.demo { position: relative; display: grid; gap: var(--sp-2); }
+.demo__actions { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.demo__out {
+  display: block;
+  min-block-size: 1.6em;
+  font-family: var(--font-mono);
+  font-size: var(--fs--1);
+  color: var(--c-accent-1);
+}
+.demo__note { font-size: var(--fs--1); color: var(--c-text-muted); }
+.dialog {
+  inline-size: min(100% - 2 * var(--gutter), 26rem);
+  padding: var(--sp-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  background: var(--c-raised);
+  color: var(--c-text);
+  box-shadow: var(--shadow-3);
+}
+.dialog::backdrop { background: var(--c-scrim); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.dialog[open] { animation: dialog-in var(--dur-base) var(--ease-out); }
+.dialog__title { font-size: var(--fs-2); margin-block-end: var(--sp-1); }
+.dialog__body { color: var(--c-text-muted); margin-block-end: var(--sp-3); }
+.dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-1); }
+.dialog--wide { inline-size: min(100% - 2 * var(--gutter), 76rem); max-block-size: calc(100svh - 2 * var(--sp-4)); }
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--sp-3); margin-block-end: var(--sp-3); }
+.compare__col { display: grid; gap: var(--sp-2); align-content: start; min-inline-size: 0; }
+.compare__label { font-family: var(--font-mono); font-size: var(--fs--1); letter-spacing: var(--ls-wide); text-transform: uppercase; }
+.compare__label--before { color: var(--c-accent-2); }
+.compare__label--after { color: var(--c-accent-1); }
+.demo__label { font-family: var(--font-mono); font-size: var(--fs--1); color: var(--c-text-muted); }
+.tabs { display: flex; flex-wrap: wrap; gap: var(--sp-half); padding: var(--sp-half); margin-block-end: var(--sp-3); border: 1px solid var(--c-border); border-radius: var(--r-lg); inline-size: fit-content; max-inline-size: 100%; }
+.tabs__tab { min-block-size: var(--target); padding-inline: var(--sp-2); border: 0; border-radius: var(--r-full); background: transparent; color: var(--c-text-muted); font: inherit; font-size: var(--fs--1); font-weight: var(--fw-medium); cursor: pointer; }
+.tabs__tab:hover { color: var(--c-text); background: var(--c-accent-1-soft); }
+.tabs__tab[aria-selected="true"] { background: var(--c-accent-1); color: var(--c-on-accent); }
+.compare__title { font-size: var(--fs-1); margin-block-end: var(--sp-half); }
+.compare__note { color: var(--c-text-muted); margin-block-end: var(--sp-3); }
+.compare .code { padding: var(--sp-2); }
+.compare__count { margin-inline-start: var(--sp-1); color: var(--c-text-muted); letter-spacing: 0; text-transform: none; }
+.compare__points { display: grid; gap: var(--sp-half); padding-inline-start: var(--sp-3); font-size: var(--fs--1); color: var(--c-text-muted); }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(var(--sp-2)) scale(0.97); } }
+
+@container (min-width: 46rem) {
+  .case__inner { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: stretch; }
+  .case__facts { grid-template-columns: 1fr 1fr; }
+  .case__fact--wide { grid-column: 1 / -1; }
+}
+
+/* --- How I build: pinned lens + steps --- */
+.process__layout { display: grid; gap: var(--sp-6); }
+.process__lens { display: none; }
+.steps { display: grid; gap: var(--sp-3); }
+.step { position: relative; display: grid; grid-template-columns: auto 1fr; gap: var(--sp-3); padding-block: var(--sp-3); border-block-start: 1px solid var(--c-border); }
+.step__dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  aspect-ratio: 1;
+  border-radius: var(--r-full);
+  border: 1.5px solid var(--c-border-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs--1);
+  font-weight: var(--fw-bold);
+}
+.step__fill { position: absolute; inset: -1.5px; border-radius: inherit; background: var(--c-accent-1-soft); border: 1.5px solid var(--c-accent-1); opacity: 0; transform: scale(0.6); }
+.step__num { position: relative; }
+.step__title { font-size: var(--fs-2); margin-block-end: var(--sp-1); }
+.step__text { color: var(--c-text-muted); }
+.step .chips { margin-block-start: var(--sp-2); }
+
+.lens { position: relative; inline-size: 100%; aspect-ratio: 1; perspective: var(--perspective); }
+.lens__frame { position: absolute; inset: 0; border-radius: var(--r-lg); background: var(--c-glass); border: 1px solid var(--c-border); box-shadow: var(--shadow-3); transform-style: preserve-3d; overflow: hidden; }
+.lens__stage {
+  --s: calc(var(--p) * 5 - 0.5);
+  --dist: max(var(--s) - var(--i), var(--i) - var(--s));
+  position: absolute;
+  inset: 12%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--sp-3);
+  opacity: clamp(0, 1.6 - var(--dist) * 1.8, 1);
+  transform: translateZ(calc((var(--s) - var(--i)) * var(--depth-2) * -1)) rotateX(calc((var(--i) - var(--s)) * 10deg));
+}
+.lens__label { font-family: var(--font-mono); font-size: var(--fs--1); letter-spacing: var(--ls-wide); text-transform: uppercase; color: var(--c-accent-1); }
+.lens__label b { display: block; margin-block-start: var(--sp-1); font-family: var(--font-sans); font-size: var(--fs-3); letter-spacing: var(--ls-tight); text-transform: none; color: var(--c-text); }
+.lens__art { position: relative; }
+.lens__art span {
+  position: absolute;
+  inset-block-start: var(--y);
+  inset-inline-start: var(--x);
+  inline-size: var(--w);
+  block-size: var(--h);
+  border-radius: var(--r, var(--r-sm));
+  background: var(--bg, transparent);
+  border: var(--bd, 1.5px solid var(--c-border-strong));
+}
+.lens__code { font-family: var(--font-mono); font-size: var(--fs--1); line-height: var(--lh-body); color: var(--c-text-muted); white-space: pre; }
+.lens__code b { color: var(--c-accent-2); font-weight: var(--fw-medium); }
+.lens__code i { color: var(--c-accent-1); font-style: normal; }
+.lens__rail { position: absolute; inset-inline: 12%; inset-block-end: 6%; block-size: 3px; border-radius: var(--r-full); background: var(--c-border); overflow: hidden; }
+.lens__rail::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--c-accent-1), var(--c-accent-2)); transform-origin: 0 50%; transform: scaleX(var(--p)); }
+
+/* --- Experience timeline --- */
+.timeline { position: relative; display: grid; gap: var(--sp-6); padding-inline-start: var(--sp-5); }
+.timeline::before, .timeline::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0.5rem; inline-size: 2px; border-radius: var(--r-full); }
+.timeline::before { background: var(--c-border); }
+.timeline::after { background: linear-gradient(var(--c-accent-1), var(--c-accent-2)); transform-origin: 50% 0; transform: scaleY(var(--p)); }
+.role { position: relative; }
+.role::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--sp-5) * -1 + 0.125rem);
+  inset-block-start: 0.5rem;
+  inline-size: 0.875rem;
+  aspect-ratio: 1;
+  border-radius: var(--r-full);
+  background: var(--c-surface);
+  border: 2px solid var(--c-accent-1);
+  z-index: var(--z-raised);
+}
+.role__card { display: grid; gap: var(--sp-2); padding: clamp(var(--sp-3), 3vw, var(--sp-5)); border-radius: var(--r-lg); background: var(--c-glass); border: 1px solid var(--c-border); box-shadow: var(--shadow-1); }
+.role__when { font-family: var(--font-mono); font-size: var(--fs--1); color: var(--c-accent-2); }
+.role__title { font-size: var(--fs-2); }
+.role__org { font-weight: var(--fw-medium); color: var(--c-text-muted); }
+.role__points { display: grid; gap: var(--sp-1); padding-inline-start: var(--sp-3); color: var(--c-text-muted); }
+.role__points li::marker { color: var(--c-accent-1); }
+
+/* --- Education, certifications, achievements --- */
+.edu__grid { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.edu-card { display: grid; gap: var(--sp-2); align-content: start; padding: clamp(var(--sp-3), 3vw, var(--sp-5)); border-radius: var(--r-lg); background: var(--c-glass); border: 1px solid var(--c-border); }
+.edu-card__kicker { font-family: var(--font-mono); font-size: var(--fs--1); letter-spacing: var(--ls-wide); text-transform: uppercase; color: var(--c-accent-1); }
+.entries { display: grid; gap: var(--sp-2); }
+.entry { display: grid; gap: var(--sp-half); padding-block: var(--sp-2); border-block-start: 1px solid var(--c-border); }
+.entry__title { font-size: var(--fs-1); }
+.entry__meta { font-size: var(--fs--1); color: var(--c-text-muted); }
+
+/* --- Contact + footer --- */
+.contact__panel {
+  display: grid;
+  gap: var(--sp-6);
+  padding: clamp(var(--sp-4), 6vw, var(--sp-12));
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(60% 80% at 100% 0%, var(--c-accent-1-soft), transparent 70%),
+    radial-gradient(60% 80% at 0% 100%, var(--c-accent-2-soft), transparent 70%),
+    var(--c-glass);
+  border: 1px solid var(--c-border);
+  box-shadow: var(--shadow-3);
+}
+.contact__title { font-size: var(--fs-4); font-weight: var(--fw-black); letter-spacing: var(--ls-tight); line-height: var(--lh-tight); max-inline-size: 16ch; }
+.contact__mail { display: inline-flex; align-items: center; min-block-size: var(--target); font-size: var(--fs-2); font-weight: var(--fw-bold); letter-spacing: var(--ls-snug); overflow-wrap: anywhere; text-decoration-color: var(--c-accent-1); text-decoration-thickness: 2px; }
+.contact__list { display: grid; gap: var(--sp-1); }
+.contact__item { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--sp-2); align-items: center; }
+.contact__label { font-family: var(--font-mono); font-size: var(--fs--1); letter-spacing: var(--ls-wide); text-transform: uppercase; color: var(--c-text-muted); }
+.contact__link { display: inline-flex; align-items: center; min-block-size: var(--target); overflow-wrap: anywhere; font-weight: var(--fw-medium); }
+.site-footer { padding-block: var(--sp-6); border-block-start: 1px solid var(--c-border); }
+.site-footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2); font-size: var(--fs--1); color: var(--c-text-muted); }
+.site-footer a { display: inline-flex; align-items: center; min-block-size: var(--target); }
+
+/* =====================================================================
+   5. SCROLL ANIMATIONS (keyframes; driven by native timelines or JS)
+   ===================================================================== */
+@keyframes progress { from { --p: 0; } to { --p: 1; } }
+@keyframes cover    { from { --cover: 0; } to { --cover: 1; } }
+@keyframes grow-x   { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes drift    { to { translate: 0 calc(var(--rate) * -1 * 100svh); } }
+@keyframes rise     { from { opacity: 0; transform: translate3d(0, var(--sp-6), 0); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes wipe     { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes card-in  { from { opacity: 0; transform: translate3d(0, var(--sp-8), calc(var(--depth-2) * -1)) rotateX(24deg); } to { opacity: 1; transform: none; } }
+@keyframes step-mark { 0%, 100% { opacity: 0; transform: scale(0.6); } 40%, 60% { opacity: 1; transform: scale(1.12); } }
+
+/* JS-fallback reveal states (only elements that start below the fold are hidden) */
+.fx-js .is-pending { transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out), clip-path var(--dur-slow) var(--ease-out); }
+.fx-js .is-pending:not(.is-in).reveal { opacity: 0; transform: translate3d(0, var(--sp-6), 0); }
+.fx-js .is-pending:not(.is-in).reveal-wipe { clip-path: inset(0 100% 0 0); }
+.fx-js .is-pending:not(.is-in).skill { opacity: 0; transform: translate3d(0, var(--sp-8), calc(var(--depth-2) * -1)) rotateX(24deg); }
+.fx-js .step.is-active .step__fill { opacity: 1; transform: scale(1.12); transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+.fx-js .backdrop .shape { translate: 0 var(--shift, 0px); }
+
+/* Pinned hero (only where copy + scene fit one viewport; elsewhere the scene animates as it scrolls past) */
+@media (prefers-reduced-motion: no-preference) and (min-width: 64em) and (min-height: 36em),
+       (prefers-reduced-motion: no-preference) and (min-width: 48em) and (min-height: 60em) {
+  .hero { block-size: 260svh; }
+  .hero__pin { position: sticky; inset-block-start: var(--header-h); block-size: calc(100svh - var(--header-h)); padding-block: var(--sp-4); }
+}
+
+/* Stacked, pinned case studies — only where a whole card fits the viewport */
+@media (prefers-reduced-motion: no-preference) and (min-width: 64em) and (min-height: 60em) {
+  .cases { gap: 30svh; timeline-scope: --case-2; }
+  .case { position: sticky; inset-block-start: calc(var(--header-h) + var(--sp-3) + var(--i) * var(--sp-2)); }
+  .case--2 { view-timeline: --case-2 block; }
+}
+
+/* =====================================================================
+   6. NATIVE SCROLL-DRIVEN TIMELINES (@supports) — JS fallback otherwise
+   ===================================================================== */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .progress__bar { animation: grow-x linear both; animation-timeline: scroll(root block); }
+    [data-progress="contain"] { animation: progress linear both; animation-timeline: view(block); animation-range: contain 0% contain 100%; }
+    [data-progress="center"]  { animation: progress linear both; animation-timeline: view(block 50% 50%); animation-range: cover 0% cover 100%; }
+    .backdrop .shape { animation: drift linear both; animation-timeline: scroll(root block); }
+    .reveal      { animation: rise linear both; animation-timeline: view(block); animation-range: cover 0 cover 25vh; }
+    .reveal-wipe { animation: wipe linear both; animation-timeline: view(block); animation-range: cover 5vh cover 35vh; }
+    .skill       { animation: card-in linear both; animation-timeline: view(block); animation-range: cover 0 cover 30vh; }
+    .step__fill  { animation: step-mark linear both; animation-timeline: view(block 40% 40%); animation-range: cover 0% cover 100%; }
+    @media (min-width: 64em) and (min-height: 60em) {
+      .case--1 { animation: cover linear both; animation-timeline: --case-2; animation-range: entry 0% entry 100%; }
+    }
+  }
+}
+
+/* =====================================================================
+   7. REDUCED MOTION — clean static layout, no parallax / tilt / 3D
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .hero { --p: 1; }
+  .scene, .skills__grid, .cases, .lens { perspective: none; }
+  .scene__stage, .scene__layer, .skill__card, .skill__head, .skill .chips, .case, .lens__stage { transform: none !important; }
+  .scene__layer--db, .scene__layer--api, .scene__beam, .packet { display: none; }
+  .scene__layer--ui { opacity: 1; }
+  .backdrop .shape { display: none; }
+  .process__lens { display: none !important; }
+  .case::after { display: none; }
+  .timeline::after { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* =====================================================================
+   8. BREAKPOINTS (mobile-first: 360 base → 768 → 1024 → 1280 → 1920+)
+   ===================================================================== */
+@media (max-width: 47.99em) {
+  :root { --depth-3: 4.5rem; --depth-2: 3rem; --scene-tilt-x: 48deg; }
+  .shape--hide-sm { display: none; }
+  .hero__scene { max-block-size: 42svh; }
+  .scene { inline-size: min(100%, 21rem); }
+  .api__row:nth-child(n + 4) { display: none; }
+}
+@media (min-width: 48em) {
+  .brand__name { display: inline; }
+  .about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 64em) {
+  :root { --header-h: 4.5rem; }
+  .nav-toggle { display: none; }
+  .nav, .nav.is-open { display: block; position: static; padding: 0; background: none; border: 0; box-shadow: none; max-block-size: none; overflow: visible; }
+  .nav__list { display: flex; gap: var(--sp-half); }
+  .nav__link { font-size: var(--fs--1); }
+  .hero__pin { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; }
+  .process__layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
+  .process__lens { display: block; position: sticky; inset-block-start: calc(var(--header-h) + var(--sp-6)); block-size: min(32rem, calc(100svh - var(--header-h) - var(--sp-12))); }
+  .lens { block-size: 100%; inline-size: auto; aspect-ratio: 1; margin-inline: auto; }
+  .step { min-block-size: 50svh; align-content: center; border-block-start: 0; }
+}
+@media (min-width: 80em) {
+  .about__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--sp-12); }
+  .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .skills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .edu__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 120em) {
+  :root { --container: 100rem; --depth-3: 11rem; }
+  .scene { inline-size: min(100%, 42rem); }
+}
+</style>
+<noscript>
+<style>
+  .nav-toggle { display: none; }
+  .site-header { block-size: auto; position: static; }
+  .site-header__inner { flex-wrap: wrap; padding-block: var(--sp-1); }
+  .nav { display: block; }
+  .nav__list { display: flex; flex-wrap: wrap; gap: var(--sp-half); }
+  .hero__pin { inset-block-start: 0; }
+</style>
+</noscript>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+
+<!-- Background layer: gradient mesh, engineering grid, parallax shapes, grain (decorative) -->
+<div class="backdrop" aria-hidden="true">
+  <span class="shape shape--ring" style="--x:80%;--y:16%;--size:9rem;--rate:.35"></span>
+  <span class="shape shape--square" style="--x:6%;--y:40%;--size:4rem;--rate:.6;--spin:18deg"></span>
+  <span class="shape shape--brace shape--hide-sm" style="--x:48%;--y:72%;--size:4rem;--rate:.9">{ }</span>
+  <span class="shape shape--dots shape--hide-sm" style="--x:88%;--y:60%;--size:7rem;--rate:.25"></span>
+  <span class="shape shape--pill shape--hide-sm" style="--x:28%;--y:92%;--size:9rem;--rate:.5"></span>
+  <span class="shape shape--brace shape--hide-sm" style="--x:2%;--y:90%;--size:6rem;--rate:.2">&lt;/&gt;</span>
+</div>
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true">VK</span><span class="brand__name">Vetri Karthikeyan</span><span class="visually-hidden">Vetri Karthikeyan, back to top</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__icon" aria-hidden="true"></span>Menu</button>
+    <nav id="site-nav" class="nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#skills">Skills</a></li>
+        <li><a class="nav__link" href="#work">Work</a></li>
+        <li><a class="nav__link" href="#process">How I build</a></li>
+        <li><a class="nav__link" href="#experience">Experience</a></li>
+        <li><a class="nav__link" href="#education">Education</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- 1. HERO — pinned 3D stack: a request travels UI → API → DB and back -->
+  <section id="top" class="hero" aria-labelledby="hero-title" data-progress="contain">
+    <div class="hero__pin container">
+      <div class="hero__copy">
+        <p class="hero__eyebrow"><span>Coimbatore, India</span><span>3+ years professional Experience</span><span>.NET + React Full Stack Developer</span></p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="hero__title-line">Vetri</span>
+          <span class="hero__title-line hero__title-line--accent">Karthikeyan</span>
+        </h1>
+        <p class="hero__role">Software Engineer &amp; Full-Stack Developer</p>
+        <p class="hero__value">I build REST APIs, responsive React apps and fast SQL Server queries, with clean, maintainable code at every layer.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#work">See selected work <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#contact">Get in touch</a>
+        </div>
+        <p class="hero__cue">Scroll: one request, three layers, one product</p>
+      </div>
+
+      <div class="hero__scene" aria-hidden="true">
+        <div class="scene">
+          <div class="scene__stage">
+            <!-- Background: database -->
+            <div class="scene__layer scene__layer--db">
+              <span class="scene__tag">03 SQL Server</span>
+              <div class="db">
+                <span class="db__cell db__cell--head"></span><span class="db__cell db__cell--head"></span><span class="db__cell db__cell--head"></span><span class="db__cell db__cell--head"></span>
+                <span class="db__cell"></span><span class="db__cell"></span><span class="db__cell"></span><span class="db__cell"></span>
+                <span class="db__cell"></span><span class="db__cell"></span><span class="db__cell"></span><span class="db__cell"></span>
+                <span class="db__cell"></span><span class="db__cell"></span><span class="db__cell"></span><span class="db__cell"></span>
+              </div>
+            </div>
+            <!-- Midground: API -->
+            <div class="scene__layer scene__layer--api">
+              <span class="scene__tag">02 ASP.NET Core API</span>
+              <div class="api">
+                <p class="api__row"><span class="api__verb">GET</span>/api/products</p>
+                <p class="api__row"><span class="api__verb">POST</span>/api/cart</p>
+                <p class="api__row"><span class="api__verb">POST</span>/api/invoice</p>
+                <p class="api__row"><span class="api__verb">POST</span>/api/payment</p>
+              </div>
+            </div>
+            <!-- Foreground: React UI -->
+            <div class="scene__layer scene__layer--ui">
+              <span class="scene__tag">01 React UI</span>
+              <div class="app">
+                <div class="app__bar"><span class="app__logo"></span><span class="app__nav"></span><span class="app__nav"></span><span class="app__nav"></span></div>
+                <div class="app__grid">
+                  <div class="app__card"><span class="app__swatch" style="--sw:var(--c-accent-1)"></span><span class="app__line"></span><span class="app__line app__line--short"></span></div>
+                  <div class="app__card"><span class="app__swatch" style="--sw:var(--c-accent-2)"></span><span class="app__line"></span><span class="app__line app__line--short"></span></div>
+                  <div class="app__card"><span class="app__swatch" style="--sw:var(--c-border-strong)"></span><span class="app__line"></span><span class="app__line app__line--short"></span></div>
+                </div>
+                <div class="app__foot"><span class="app__total"></span><span class="app__cta"></span></div>
+              </div>
+            </div>
+            <span class="scene__beam"></span>
+            <span class="packet"><span class="packet__label packet__label--req">GET /api/orders</span><span class="packet__label packet__label--res">200 OK</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT -->
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__index reveal">01 about</p>
+        <h2 id="about-title" class="section-head__title reveal-wipe">Every layer, end to end.</h2>
+      </header>
+      <div class="about__grid">
+        <p class="about__bio reveal">
+          Full Stack Developer with <strong>3+ years of professional experience</strong>
+          in designing, developing, and maintaining scalable web applications.
+          Specialized in <strong>C#, ASP.NET Core, React.js, and SQL Server</strong>,
+          with hands-on experience in building RESTful APIs, developing responsive
+          user interfaces, database optimization, and integrating frontend with backend
+          services. Passionate about writing clean, maintainable code and continuously
+          exploring modern technologies to build efficient software solutions.
+        </p>
+        <div class="about__body">
+          <p class="reveal">I develop RESTful APIs, build responsive web applications and optimize database operations. I care about clean, maintainable code and keep improving my technical skills.</p>
+          <ul class="diff">
+            <li class="diff__item reveal"><span class="diff__num" aria-hidden="true">UI</span><div><h3 class="diff__title">Reusable front-ends</h3><p class="diff__text">React components with Redux Toolkit that keep the UI consistent and cut development time.</p></div></li>
+            <li class="diff__item reveal"><span class="diff__num" aria-hidden="true">API</span><div><h3 class="diff__title">Clean REST APIs</h3><p class="diff__text">ASP.NET Core Web APIs with Dapper and LINQ, integrated straight into the React front-end.</p></div></li>
+            <li class="diff__item reveal"><span class="diff__num" aria-hidden="true">DB</span><div><h3 class="diff__title">Tuned SQL Server</h3><p class="diff__text">Stored procedures, functions, views and indexing for real ERP workflows.</p></div></li>
+          </ul>
+        </div>
+      </div>
+      <dl class="stats">
+        <div class="stat reveal"><dt class="stat__label">Open-source React library published on npm</dt><dd class="stat__value">1</dd></div>
+        <div class="stat reveal"><dt class="stat__label">Microsoft certifications</dt><dd class="stat__value">2</dd></div>
+        <div class="stat reveal"><dt class="stat__label">Years of hands-on full-stack development</dt><dd class="stat__value">2+</dd></div>
+        <div class="stat reveal"><dt class="stat__label">Project presentation prizes</dt><dd class="stat__value">3</dd></div>
+        <div class="stat reveal"><dt class="stat__label">Years of professional experience</dt><dd class="stat__value">3+</dd></div>
+        <div class="stat reveal"><dt class="stat__label">Full-stack modules delivered</dt><dd class="stat__value">N+</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. SKILLS — grouped 3D cards -->
+  <section id="skills" class="section" aria-labelledby="skills-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__index reveal">02 skills</p>
+        <h2 id="skills-title" class="section-head__title reveal-wipe">Skills &amp; tools.</h2>
+      </header>
+      <div class="skills__grid">
+        <article class="skill" aria-labelledby="sk-1"><div class="skill__card" data-tilt>
+          <div class="skill__head"><h3 id="sk-1" class="skill__title">Frontend</h3><span class="skill__index" aria-hidden="true">01</span></div>
+          <ul class="chips"><li class="chip">React.js</li><li class="chip">JavaScript (ES6+)</li><li class="chip">HTML5</li><li class="chip">Bootstrap</li><li class="chip">Redux Toolkit</li></ul>
+        </div></article>
+        <article class="skill" aria-labelledby="sk-2"><div class="skill__card" data-tilt>
+          <div class="skill__head"><h3 id="sk-2" class="skill__title">Backend</h3><span class="skill__index" aria-hidden="true">02</span></div>
+          <ul class="chips"><li class="chip">C#</li><li class="chip">ASP.NET Core</li><li class="chip">ASP.NET MVC</li><li class="chip">ASP.NET Web API</li><li class="chip">.NET Framework</li><li class="chip">REST APIs</li><li class="chip">Dapper</li><li class="chip">LINQ</li></ul>
+        </div></article>
+        <article class="skill" aria-labelledby="sk-3"><div class="skill__card" data-tilt>
+          <div class="skill__head"><h3 id="sk-3" class="skill__title">Database</h3><span class="skill__index" aria-hidden="true">03</span></div>
+          <ul class="chips"><li class="chip">SQL Server</li><li class="chip">Stored Procedures</li><li class="chip">Functions</li><li class="chip">Views</li><li class="chip">Joins</li><li class="chip">Indexing</li><li class="chip">Query Optimization</li></ul>
+        </div></article>
+        <article class="skill" aria-labelledby="sk-4"><div class="skill__card" data-tilt>
+          <div class="skill__head"><h3 id="sk-4" class="skill__title">Cloud &amp; DevOps</h3><span class="skill__index" aria-hidden="true">04</span></div>
+          <ul class="chips"><li class="chip">Microsoft Azure</li><li class="chip">Azure DevOps</li><li class="chip">Docker</li><li class="chip">Git</li><li class="chip">GitHub</li><li class="chip">CI/CD Pipelines</li><li class="chip">Agile Methodology</li></ul>
+        </div></article>
+        <article class="skill" aria-labelledby="sk-5"><div class="skill__card" data-tilt>
+          <div class="skill__head"><h3 id="sk-5" class="skill__title">AI &amp; Generative AI <small>(fundamentals)</small></h3><span class="skill__index" aria-hidden="true">05</span></div>
+          <ul class="chips"><li class="chip">LLMs</li><li class="chip">Prompt Engineering</li><li class="chip">RAG</li><li class="chip">AI Agents</li></ul>
+        </div></article>
+        <article class="skill" aria-labelledby="sk-6"><div class="skill__card" data-tilt>
+          <div class="skill__head"><h3 id="sk-6" class="skill__title">Soft skills</h3><span class="skill__index" aria-hidden="true">06</span></div>
+          <ul class="chips"><li class="chip">Quick Adaptability</li><li class="chip">Critical Thinking</li><li class="chip">Self-Learning</li><li class="chip">Effective Communication</li></ul>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SELECTED WORK — pinned, stacking case studies -->
+  <section id="work" class="section" aria-labelledby="work-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__index reveal">03 selected work</p>
+        <h2 id="work-title" class="section-head__title reveal-wipe">Selected work.</h2>
+        <p class="section-head__lede reveal">One enterprise platform, one open-source library.</p>
+      </header>
+
+      <div class="cases">
+        <article class="case case--1" style="--i:0" aria-labelledby="case-1-title">
+          <div class="case__inner">
+            <figure class="case__figure">
+              <p class="case__metric">Multiple full-stack modules delivered</p>
+              <ul class="case__modules chips" aria-label="Modules delivered">
+                <li class="chip">User Authentication</li>
+                <li class="chip">Shopping Cart</li>
+                <li class="chip">Invoice Management</li>
+                <li class="chip">Payment Integration</li>
+                <li class="chip">Fabric &amp; Product Ordering</li>
+              </ul>
+              <figcaption class="case__caption">
+                Developed multiple end-to-end modules for a Fabric ordering platform,
+                covering responsive UI development, RESTful API implementation,
+                backend business logic, database operations, and frontend-backend
+                integration. Focused on building reusable components, maintaining
+                data consistency, and delivering seamless user experiences.
+              </figcaption>
+            </figure>
+            <div class="case__body">
+              <p class="case__meta"><span class="case__num">Case 01</span><span>Majestic People InfoTech</span><span>06/2024 – Present</span></p>
+              <h3 id="case-1-title" class="case__title">ICUBE Fashion: ERP and customer-facing platforms</h3>
+              <dl class="case__facts">
+                <div class="case__fact case__fact--wide"><dt>Problem</dt><dd>The platform required efficient management of product information, customer interactions, and order processing workflows. There was a need for well-integrated frontend and backend systems that could handle business operations effectively while ensuring data accuracy, maintainability, and smooth integration with existing ERP (PLM) services.</dd></div>
+                <div class="case__fact"><dt>Role</dt><dd>Software Engineer, full stack: APIs, React front-end and SQL Server.</dd></div>
+                <div class="case__fact"><dt>Tools</dt><dd>React.js, Redux Toolkit, ASP.NET Core, REST APIs, SQL Server stored procedures</dd></div>
+                <div class="case__fact case__fact--wide"><dt>Outcome</dt><dd><ul>
+                  <li>REST APIs integrated with the React front-end, improving performance and maintainability</li>
+                  <li>Reusable React components with Redux Toolkit, improving UI consistency and cutting development time</li>
+                  <li>Contributed to scalable architecture decisions and UI/UX improvements for enterprise workflow integration</li>
+                 <!-- <li><span class="placeholder">[ADD: measurable result, e.g. response time or query time saved]</span></li>-->
+                </ul></dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="case case--2" style="--i:1" aria-labelledby="case-2-title">
+          <div class="case__inner">
+            <figure class="case__figure">
+              <pre class="code" role="region" aria-label="Layera usage example" tabindex="0"><code><span class="k">const</span> ok = <span class="k">await</span> layera
+  .<span class="f">open</span>(ConfirmDialog, { title: <span class="c">'Delete employee?'</span> })
+  .<span class="f">result</span>();
+<span class="k">if</span> (ok) <span class="f">deleteEmployee</span>(id);</code></pre>
+              <div class="demo" data-demo hidden>
+                <p class="demo__label" id="demo-label">Before / after:</p>
+                <div class="demo__actions" role="group" aria-labelledby="demo-label">
+                  <button class="btn btn--primary btn--sm" type="button" data-compare="open">Open / Close</button><button class="btn btn--ghost btn--sm" type="button" data-compare="confirm">Confirm</button><button class="btn btn--ghost btn--sm" type="button" data-compare="prompt">Prompt</button><button class="btn btn--ghost btn--sm" type="button" data-compare="alert">Alert</button><button class="btn btn--ghost btn--sm" type="button" data-compare="toast">Toast</button><button class="btn btn--ghost btn--sm" type="button" data-compare="loading">Loading</button>
+                </div>
+                <div class="demo__actions">
+                  <button class="btn btn--ghost btn--sm" type="button" data-demo-confirm>Try a live layera.confirm()</button>
+                </div>
+                <output class="demo__out" data-demo-out aria-live="polite"></output>
+                <p class="demo__note">These buttons use a small vanilla JS stand-in that mirrors Layera’s promise-based API. The real library is for React.</p>
+              </div>
+              <figcaption class="case__caption">One awaited call replaces the useState boilerplate around every overlay. Pick a primitive to compare before and after.</figcaption>
+            </figure>
+            <div class="case__body">
+              <p class="case__meta"><span class="case__num">Case 02</span><span>Independent creator and maintainer</span><span>Open source</span></p>
+              <h3 id="case-2-title" class="case__title">Layera: an open-source React library for overlays</h3>
+              <dl class="case__facts">
+                <div class="case__fact case__fact--wide"><dt>Problem</dt><dd>Modals, overlays and interactive prompts need repetitive useState boilerplate in every component.</dd></div>
+                <div class="case__fact"><dt>Role</dt><dd>Designed, built, published and maintain it, independently.</dd></div>
+                <div class="case__fact"><dt>Tools</dt><dd>React, npm, VitePress, Netlify</dd></div>
+                <div class="case__fact case__fact--wide"><dt>Outcome</dt><dd><ul>
+                  <li>Promise-based API (<code>layera.open()</code>, <code>layera.confirm()</code>) that removes the boilerplate</li>
+                  <li>Published on npm, with a VitePress docs site: guides, API reference and roadmap</li>
+                  <li>Layera-EMS-Demo deployed on Netlify to validate real-world integration</li>
+               <!--   <li><span class="placeholder">[ADD: npm downloads or GitHub stars]</span></li>-->
+                </ul></dd></div>
+              </dl>
+              <div class="case__links">
+                <a class="btn btn--ghost btn--sm" href="https://github.com/Vetri-Karthikeyan/Layera" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a class="btn btn--ghost btn--sm" href="https://layera-ems-demo.netlify.app/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a class="btn btn--ghost btn--sm" href="https://www.npmjs.com/package/layera" target="_blank" rel="noopener noreferrer">npm <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <dialog class="dialog" id="layera-dialog" aria-labelledby="layera-dialog-title" aria-describedby="layera-dialog-body">
+        <form method="dialog">
+          <h3 class="dialog__title" id="layera-dialog-title">Title</h3>
+          <p class="dialog__body" id="layera-dialog-body">Body</p>
+          <div class="dialog__actions">
+            <button class="btn btn--ghost btn--sm" value="false" data-dialog-cancel>Cancel</button>
+            <button class="btn btn--primary btn--sm" value="true" data-dialog-ok>OK</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="dialog dialog--wide" id="layera-compare" aria-labelledby="layera-compare-title">
+        <form method="dialog">
+          <h3 class="dialog__title" id="layera-compare-title">Before and after Layera</h3>
+          <p class="dialog__body">The same feature from the Layera EMS demo, written both ways. Pick a primitive.</p>
+          <div class="tabs" role="tablist" aria-label="Layera primitives">
+            <button class="tabs__tab" type="button" role="tab" id="lt-open" aria-controls="lp-open" aria-selected="true" tabindex="0" data-key="open">Open / Close</button><button class="tabs__tab" type="button" role="tab" id="lt-confirm" aria-controls="lp-confirm" aria-selected="false" tabindex="-1" data-key="confirm">Confirm</button><button class="tabs__tab" type="button" role="tab" id="lt-prompt" aria-controls="lp-prompt" aria-selected="false" tabindex="-1" data-key="prompt">Prompt</button><button class="tabs__tab" type="button" role="tab" id="lt-alert" aria-controls="lp-alert" aria-selected="false" tabindex="-1" data-key="alert">Alert</button><button class="tabs__tab" type="button" role="tab" id="lt-toast" aria-controls="lp-toast" aria-selected="false" tabindex="-1" data-key="toast">Toast</button><button class="tabs__tab" type="button" role="tab" id="lt-loading" aria-controls="lp-loading" aria-selected="false" tabindex="-1" data-key="loading">Loading</button>
+          </div>
+          <div class="compare__panel" role="tabpanel" id="lp-open" aria-labelledby="lt-open" tabindex="0">
+            <h4 class="compare__title">layera.open() — Edit employee</h4>
+            <p class="compare__note">One await. The dialog resolves with the form&#x27;s value, or undefined if it was cancelled — no state to reset, nothing to forget.</p>
+            <div class="compare">
+              <div class="compare__col">
+                <p class="compare__label compare__label--before">Before: manual state <span class="compare__count">28 lines</span></p>
+<pre class="code" role="region" aria-label="Before: Open / Close with useState" tabindex="0"><code><span class="k">function</span> EmployeeList() {
+  <span class="k">const</span> [isEditOpen, <span class="f">setIsEditOpen</span>] = <span class="f">useState</span>(<span class="k">false</span>);
+  <span class="k">const</span> [editingEmployee, <span class="f">setEditingEmployee</span>] = <span class="f">useState</span>(<span class="k">null</span>);
+
+  <span class="k">function</span> startEdit(employee) {
+    <span class="f">setEditingEmployee</span>(employee);
+    <span class="f">setIsEditOpen</span>(<span class="k">true</span>);
+  }
+
+  <span class="k">async</span> <span class="k">function</span> handleSave(updated) {
+    <span class="k">await</span> employeeService.<span class="f">update</span>(editingEmployee.id, updated);
+    <span class="f">setIsEditOpen</span>(<span class="k">false</span>);
+    <span class="f">setEditingEmployee</span>(<span class="k">null</span>);
+  }
+
+  <span class="k">return</span> (
+    &lt;&gt;
+      &lt;button onClick={() =&gt; startEdit(employee)}&gt;Edit&lt;/button&gt;
+
+      {isEditOpen &amp;&amp; editingEmployee &amp;&amp; (
+        &lt;EmployeeFormDialog
+          employee={editingEmployee}
+          onCancel={() =&gt; {
+            <span class="f">setIsEditOpen</span>(<span class="k">false</span>);
+            <span class="f">setEditingEmployee</span>(<span class="k">null</span>);
+          }}
+          onSave={handleSave}
+        /&gt;
+      )}
+    &lt;/&gt;
+  );
+}</code></pre>
+              </div>
+              <div class="compare__col">
+                <p class="compare__label compare__label--after">After: Layera <span class="compare__count">12 lines</span></p>
+<pre class="code" role="region" aria-label="After: Open / Close with Layera" tabindex="0"><code><span class="k">function</span> EmployeeList() {
+  <span class="k">async</span> <span class="k">function</span> handleEdit(employee) {
+    <span class="k">const</span> updated = <span class="k">await</span> <span class="f">layera</span>
+      .<span class="f">open</span>(EmployeeFormDialog, { employee })
+      .<span class="f">result</span>();
+
+    <span class="k">if</span> (!updated) <span class="k">return</span>; <span class="c">// cancelled</span>
+    <span class="k">await</span> employeeService.<span class="f">update</span>(employee.id, updated);
+  }
+
+  <span class="k">return</span> (
+    &lt;button onClick={() =&gt; handleEdit(employee)}&gt;Edit&lt;/button&gt;
+  );
+}</code></pre>
+              </div>
+            </div>
+          </div><div class="compare__panel" role="tabpanel" id="lp-confirm" aria-labelledby="lt-confirm" tabindex="0" hidden>
+            <h4 class="compare__title">layera.confirm() — Delete employee</h4>
+            <p class="compare__note">No modal component to build, no open/close state — confirm() is a function call that returns a boolean.</p>
+            <div class="compare">
+              <div class="compare__col">
+                <p class="compare__label compare__label--before">Before: manual state <span class="compare__count">20 lines</span></p>
+<pre class="code" role="region" aria-label="Before: Confirm with useState" tabindex="0"><code><span class="k">function</span> EmployeeRow({ employee }) {
+  <span class="k">const</span> [isConfirmOpen, <span class="f">setIsConfirmOpen</span>] = <span class="f">useState</span>(<span class="k">false</span>);
+
+  <span class="k">async</span> <span class="k">function</span> handleConfirmedDelete() {
+    <span class="f">setIsConfirmOpen</span>(<span class="k">false</span>);
+    <span class="k">await</span> employeeService.<span class="f">remove</span>(employee.id);
+  }
+
+  <span class="k">return</span> (
+    &lt;&gt;
+      &lt;button onClick={() =&gt; <span class="f">setIsConfirmOpen</span>(<span class="k">true</span>)}&gt;Delete&lt;/button&gt;
+
+      {isConfirmOpen &amp;&amp; (
+        &lt;ConfirmModal
+          title=<span class="c">"Delete employee?"</span>
+          message={<span class="c">`${employee.name} will be removed.`</span>}
+          onCancel={() =&gt; <span class="f">setIsConfirmOpen</span>(<span class="k">false</span>)}
+          onConfirm={handleConfirmedDelete}
+        /&gt;
+      )}
+    &lt;/&gt;
+  );
+}</code></pre>
+              </div>
+              <div class="compare__col">
+                <p class="compare__label compare__label--after">After: Layera <span class="compare__count">13 lines</span></p>
+<pre class="code" role="region" aria-label="After: Confirm with Layera" tabindex="0"><code><span class="k">function</span> EmployeeRow({ employee }) {
+  <span class="k">async</span> <span class="k">function</span> handleDelete() {
+    <span class="k">const</span> ok = <span class="k">await</span> <span class="f">layera</span>.<span class="f">confirm</span>({
+      title: <span class="c">"Delete employee?"</span>,
+      message: <span class="c">`${employee.name} will be removed from the directory.`</span>,
+      confirmText: <span class="c">"Delete"</span>,
+      danger: <span class="k">true</span>,
+    });
+
+    <span class="k">if</span> (!ok) <span class="k">return</span>;
+    <span class="k">await</span> employeeService.<span class="f">remove</span>(employee.id);
+  }
+
+  <span class="k">return</span> &lt;button onClick={handleDelete}&gt;Delete&lt;/button&gt;;
+}</code></pre>
+              </div>
+            </div>
+          </div><div class="compare__panel" role="tabpanel" id="lp-prompt" aria-labelledby="lt-prompt" tabindex="0" hidden>
+            <h4 class="compare__title">layera.prompt() — Directory note</h4>
+            <p class="compare__note">prompt() is confirm()&#x27;s cousin — same idea, but it resolves with typed text instead of a boolean.</p>
+            <div class="compare">
+              <div class="compare__col">
+                <p class="compare__label compare__label--before">Before: manual state <span class="compare__count">21 lines</span></p>
+<pre class="code" role="region" aria-label="Before: Prompt with useState" tabindex="0"><code><span class="k">function</span> Toolbar() {
+  <span class="k">const</span> [isPromptOpen, <span class="f">setIsPromptOpen</span>] = <span class="f">useState</span>(<span class="k">false</span>);
+
+  <span class="k">function</span> handleSubmit(text) {
+    <span class="f">setIsPromptOpen</span>(<span class="k">false</span>);
+    <span class="k">if</span> (text) showNoteSavedAlert(text);
+  }
+
+  <span class="k">return</span> (
+    &lt;&gt;
+      &lt;button onClick={() =&gt; <span class="f">setIsPromptOpen</span>(<span class="k">true</span>)}&gt;
+        Add directory note
+      &lt;/button&gt;
+
+      {isPromptOpen &amp;&amp; (
+        &lt;PromptModal
+          title=<span class="c">"Add a directory note"</span>
+          onCancel={() =&gt; <span class="f">setIsPromptOpen</span>(<span class="k">false</span>)}
+          onSubmit={handleSubmit}
+        /&gt;
+      )}
+    &lt;/&gt;
+  );
+}</code></pre>
+              </div>
+              <div class="compare__col">
+                <p class="compare__label compare__label--after">After: Layera <span class="compare__count">10 lines</span></p>
+<pre class="code" role="region" aria-label="After: Prompt with Layera" tabindex="0"><code><span class="k">function</span> Toolbar() {
+  <span class="k">async</span> <span class="k">function</span> handleQuickNote() {
+    <span class="k">const</span> note = <span class="k">await</span> <span class="f">layera</span>.<span class="f">prompt</span>({
+      title: <span class="c">"Add a directory note"</span>,
+      placeholder: <span class="c">"e.g. Freeze headcount until Q3"</span>,
+    });
+
+    <span class="k">if</span> (note) <span class="k">await</span> <span class="f">layera</span>.<span class="f">alert</span>({ message: <span class="c">`"${note}" — noted.`</span> });
+  }
+
+  <span class="k">return</span> &lt;button onClick={handleQuickNote}&gt;Add directory note&lt;/button&gt;;
+}</code></pre>
+              </div>
+            </div>
+          </div><div class="compare__panel" role="tabpanel" id="lp-alert" aria-labelledby="lt-alert" tabindex="0" hidden>
+            <h4 class="compare__title">layera.alert() — Note saved</h4>
+            <p class="compare__note">Chained straight off the prompt — two overlays back to back, no extra state connecting them.</p>
+            <div class="compare">
+              <div class="compare__col">
+                <p class="compare__label compare__label--before">Before: manual state <span class="compare__count">17 lines</span></p>
+<pre class="code" role="region" aria-label="Before: Alert with useState" tabindex="0"><code><span class="k">function</span> Toolbar() {
+  <span class="k">const</span> [alertMessage, <span class="f">setAlertMessage</span>] = <span class="f">useState</span>(<span class="k">null</span>);
+
+  <span class="k">function</span> handleNoteSubmit(text) {
+    <span class="f">setAlertMessage</span>(<span class="c">`"${text}" — noted.`</span>);
+  }
+
+  <span class="k">return</span> (
+    &lt;&gt;
+      <span class="c">{/* ...prompt modal calls handleNoteSubmit... */}</span>
+
+      {alertMessage &amp;&amp; (
+        &lt;AlertModal
+          message={alertMessage}
+          onClose={() =&gt; <span class="f">setAlertMessage</span>(<span class="k">null</span>)}
+        /&gt;
+      )}
+    &lt;/&gt;
+  );
+}</code></pre>
+              </div>
+              <div class="compare__col">
+                <p class="compare__label compare__label--after">After: Layera <span class="compare__count">9 lines</span></p>
+<pre class="code" role="region" aria-label="After: Alert with Layera" tabindex="0"><code><span class="k">function</span> Toolbar() {
+  <span class="k">async</span> <span class="k">function</span> handleNoteSubmit(text) {
+    <span class="k">await</span> <span class="f">layera</span>.<span class="f">alert</span>({
+      title: <span class="c">"Note saved"</span>,
+      message: <span class="c">`"${text}" — noted.`</span>,
+    });
+  }
+
+  <span class="c">// ...prompt calls handleNoteSubmit...</span>
+}</code></pre>
+              </div>
+            </div>
+          </div><div class="compare__panel" role="tabpanel" id="lp-toast" aria-labelledby="lt-toast" tabindex="0" hidden>
+            <h4 class="compare__title">layera.toast — Success / error feedback</h4>
+            <p class="compare__note">No toast container to mount, no id bookkeeping to dismiss it later — it manages its own lifecycle.</p>
+            <div class="compare">
+              <div class="compare__col">
+                <p class="compare__label compare__label--before">Before: manual state <span class="compare__count">18 lines</span></p>
+<pre class="code" role="region" aria-label="Before: Toast with useState" tabindex="0"><code><span class="k">function</span> EmployeeList() {
+  <span class="k">const</span> [toast, <span class="f">setToast</span>] = <span class="f">useState</span>(<span class="k">null</span>);
+
+  <span class="k">async</span> <span class="k">function</span> handleDelete(employee) {
+    <span class="k">try</span> {
+      <span class="k">await</span> employeeService.<span class="f">remove</span>(employee.id);
+      <span class="f">setToast</span>({ type: <span class="c">"success"</span>, text: <span class="c">`${employee.name} deleted`</span> });
+    } <span class="k">catch</span> {
+      <span class="f">setToast</span>({ type: <span class="c">"error"</span>, text: <span class="c">"Couldn't delete employee."</span> });
+    }
+    <span class="f">setTimeout</span>(() =&gt; <span class="f">setToast</span>(<span class="k">null</span>), 3000);
+  }
+
+  <span class="k">return</span> (
+    &lt;&gt;
+      <span class="c">{/* ...rows... */}</span>
+      {toast &amp;&amp; &lt;ToastBanner {...toast} /&gt;}
+    &lt;/&gt;
+  );
+}</code></pre>
+              </div>
+              <div class="compare__col">
+                <p class="compare__label compare__label--after">After: Layera <span class="compare__count">11 lines</span></p>
+<pre class="code" role="region" aria-label="After: Toast with Layera" tabindex="0"><code><span class="k">function</span> EmployeeList() {
+  <span class="k">async</span> <span class="k">function</span> handleDelete(employee) {
+    <span class="k">try</span> {
+      <span class="k">await</span> employeeService.<span class="f">remove</span>(employee.id);
+      <span class="f">layera</span>.toast.<span class="f">success</span>(<span class="c">`${employee.name} deleted`</span>);
+    } <span class="k">catch</span> {
+      <span class="f">layera</span>.toast.<span class="f">error</span>(<span class="c">"Couldn't delete employee."</span>);
+    }
+  }
+
+  <span class="k">return</span> &lt;&gt;<span class="c">{/* ...rows... */}</span>&lt;/&gt;;
+}</code></pre>
+              </div>
+            </div>
+          </div><div class="compare__panel" role="tabpanel" id="lp-loading" aria-labelledby="lt-loading" tabindex="0" hidden>
+            <h4 class="compare__title">layera.loading() — Wrapping API calls</h4>
+            <p class="compare__note">loading() returns a handle with its own .close() — no isSaving state, no risk of it getting stuck true if a request throws.</p>
+            <div class="compare">
+              <div class="compare__col">
+                <p class="compare__label compare__label--before">Before: manual state <span class="compare__count">16 lines</span></p>
+<pre class="code" role="region" aria-label="Before: Loading with useState" tabindex="0"><code><span class="k">function</span> EmployeeRow({ employee }) {
+  <span class="k">const</span> [isSaving, <span class="f">setIsSaving</span>] = <span class="f">useState</span>(<span class="k">false</span>);
+
+  <span class="k">async</span> <span class="k">function</span> handleDelete() {
+    <span class="f">setIsSaving</span>(<span class="k">true</span>);
+    <span class="k">await</span> employeeService.<span class="f">remove</span>(employee.id);
+    <span class="f">setIsSaving</span>(<span class="k">false</span>);
+  }
+
+  <span class="k">return</span> (
+    &lt;&gt;
+      &lt;button onClick={handleDelete} disabled={isSaving}&gt;
+        {isSaving ? <span class="c">"Deleting…"</span> : <span class="c">"Delete"</span>}
+      &lt;/button&gt;
+      {isSaving &amp;&amp; &lt;GlobalSpinnerOverlay /&gt;}
+    &lt;/&gt;
+  );
+}</code></pre>
+              </div>
+              <div class="compare__col">
+                <p class="compare__label compare__label--after">After: Layera <span class="compare__count">8 lines</span></p>
+<pre class="code" role="region" aria-label="After: Loading with Layera" tabindex="0"><code><span class="k">function</span> EmployeeRow({ employee }) {
+  <span class="k">async</span> <span class="k">function</span> handleDelete() {
+    <span class="k">const</span> overlay = <span class="f">layera</span>.<span class="f">loading</span>(<span class="c">"Deleting..."</span>);
+    <span class="k">await</span> employeeService.<span class="f">remove</span>(employee.id);
+    overlay.<span class="f">close</span>();
+  }
+
+  <span class="k">return</span> &lt;button onClick={handleDelete}&gt;Delete&lt;/button&gt;;
+}</code></pre>
+              </div>
+            </div>
+          </div>
+          <div class="dialog__actions">
+            <button class="btn btn--primary btn--sm" value="true">Close</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </section>
+
+  <!-- 5. HOW I BUILD — pinned lens that transforms through each layer -->
+  <section id="process" class="section" aria-labelledby="process-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__index reveal">04 how i build</p>
+        <h2 id="process-title" class="section-head__title reveal-wipe">From the schema up to the screen.</h2>
+        <p class="section-head__lede reveal">How a feature moves through the stack, one layer at a time.</p>
+      </header>
+
+      <div class="process__layout" data-progress="center">
+        <div class="process__lens" aria-hidden="true">
+          <div class="lens">
+            <div class="lens__frame">
+              <div class="lens__stage" style="--i:0">
+                <p class="lens__label">Layer 01<b>Data model</b></p>
+                <div class="lens__art">
+                  <span style="--x:0;--y:0;--w:30%;--h:16%;--bg:var(--c-accent-1-soft)"></span><span style="--x:34%;--y:0;--w:30%;--h:16%;--bg:var(--c-accent-1-soft)"></span><span style="--x:68%;--y:0;--w:32%;--h:16%;--bg:var(--c-accent-1-soft)"></span>
+                  <span style="--x:0;--y:22%;--w:30%;--h:16%"></span><span style="--x:34%;--y:22%;--w:30%;--h:16%"></span><span style="--x:68%;--y:22%;--w:32%;--h:16%"></span>
+                  <span style="--x:0;--y:44%;--w:30%;--h:16%"></span><span style="--x:34%;--y:44%;--w:30%;--h:16%"></span><span style="--x:68%;--y:44%;--w:32%;--h:16%"></span>
+                </div>
+              </div>
+              <div class="lens__stage" style="--i:1">
+                <p class="lens__label">Layer 02<b>Stored procedures</b></p>
+                <div class="lens__art"><p class="lens__code"><b>CREATE PROCEDURE</b> <i>sp_GetOrders</i>
+  @CustomerId <b>INT</b>
+<b>AS</b>
+  <b>SELECT</b> ... <b>JOIN</b> ...</p></div>
+              </div>
+              <div class="lens__stage" style="--i:2">
+                <p class="lens__label">Layer 03<b>REST API</b></p>
+                <div class="lens__art"><p class="lens__code">[<i>HttpGet</i>(<b>"api/orders"</b>)]
+<b>public async</b> Task&lt;IActionResult&gt;
+  <i>GetOrders</i>() =&gt; Ok(...);</p></div>
+              </div>
+              <div class="lens__stage" style="--i:3">
+                <p class="lens__label">Layer 04<b>React UI</b></p>
+                <div class="lens__art">
+                  <span style="--x:30%;--y:0;--w:40%;--h:14%;--bg:var(--c-accent-1-soft)"></span>
+                  <span style="--x:0;--y:30%;--w:28%;--h:14%"></span><span style="--x:36%;--y:30%;--w:28%;--h:14%"></span><span style="--x:72%;--y:30%;--w:28%;--h:14%"></span>
+                  <span style="--x:0;--y:60%;--w:28%;--h:14%;--bg:var(--c-accent-2-soft)"></span><span style="--x:72%;--y:60%;--w:28%;--h:14%;--bg:var(--c-accent-2-soft)"></span>
+                </div>
+              </div>
+              <div class="lens__stage" style="--i:4">
+                <p class="lens__label">Layer 05<b>Ship</b></p>
+                <div class="lens__art">
+                  <span style="--x:0;--y:20%;--w:100%;--h:2px;--bd:0;--bg:var(--c-border-strong)"></span>
+                  <span style="--x:0;--y:12%;--w:1.25rem;--h:1.25rem;--r:var(--r-full);--bd:0;--bg:var(--c-accent-1)"></span>
+                  <span style="--x:32%;--y:12%;--w:1.25rem;--h:1.25rem;--r:var(--r-full);--bd:0;--bg:var(--c-accent-1)"></span>
+                  <span style="--x:64%;--y:12%;--w:1.25rem;--h:1.25rem;--r:var(--r-full);--bd:0;--bg:var(--c-accent-1)"></span>
+                  <span style="--x:calc(100% - 1.25rem);--y:12%;--w:1.25rem;--h:1.25rem;--r:var(--r-full);--bd:0;--bg:var(--c-accent-2)"></span>
+                </div>
+              </div>
+            </div>
+            <div class="lens__rail"></div>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__dot" aria-hidden="true"><span class="step__fill"></span><span class="step__num">01</span></span>
+            <div><h3 class="step__title">Model the data</h3><p class="step__text">Shape the SQL Server schema around the workflow: tables, joins and views.</p><ul class="chips"><li class="chip">Joins</li><li class="chip">Views</li><li class="chip">Indexing</li></ul></div>
+          </li>
+          <li class="step">
+            <span class="step__dot" aria-hidden="true"><span class="step__fill"></span><span class="step__num">02</span></span>
+            <div><h3 class="step__title">Write and tune stored procedures</h3><p class="step__text">Stored procedures and functions for catalog, orders and ERP integration, tuned with indexing and query optimization.</p></div>
+          </li>
+          <li class="step">
+            <span class="step__dot" aria-hidden="true"><span class="step__fill"></span><span class="step__num">03</span></span>
+            <div><h3 class="step__title">Expose a clean REST API</h3><p class="step__text">ASP.NET Core Web API endpoints with Dapper and LINQ, ready for the front-end to consume.</p></div>
+          </li>
+          <li class="step">
+            <span class="step__dot" aria-hidden="true"><span class="step__fill"></span><span class="step__num">04</span></span>
+            <div><h3 class="step__title">Build the React UI</h3><p class="step__text">Reusable components and Redux Toolkit state, in responsive layouts.</p></div>
+          </li>
+          <li class="step">
+            <span class="step__dot" aria-hidden="true"><span class="step__fill"></span><span class="step__num">05</span></span>
+            <div><h3 class="step__title">Ship it</h3><p class="step__text">Version control with Git, CI/CD pipelines on Azure DevOps, Docker, in Agile sprints.</p><ul class="chips"><li class="chip">Azure DevOps</li><li class="chip">Docker</li><li class="chip">CI/CD</li></ul></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. EXPERIENCE — scroll-driven timeline -->
+  <section id="experience" class="section" aria-labelledby="experience-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__index reveal">05 experience</p>
+        <h2 id="experience-title" class="section-head__title reveal-wipe">Experience.</h2>
+      </header>
+      <ol class="timeline" data-progress="center">
+        <li class="role reveal">
+          <article class="role__card" aria-labelledby="role-1">
+            <p class="role__when"><time datetime="2024-06">06/2024</time> – Present · Coimbatore</p>
+            <h3 id="role-1" class="role__title">Software Engineer</h3>
+            <p class="role__org">Majestic People InfoTech · Project: ICUBE Fashion</p>
+            <ul class="role__points">
+              <li>Developed and integrated REST APIs with the React front-end, improving performance and maintainability across ERP and customer-facing platforms.</li>
+              <li>Built and optimized SQL Server stored procedures for product catalog management, order processing and ERP (PLM) integration workflows.</li>
+              <li>Created reusable React components with Redux Toolkit, improving UI consistency and reducing development time.</li>
+              <li>Delivered full-stack login, cart, invoice, payment and fabric/product ordering modules for the Fabric platform.</li>
+              <li>Contributed to scalable architecture decisions and UI/UX improvements for enterprise-grade workflow integration.</li>
+            </ul>
+          </article>
+        </li>
+        <li class="role reveal">
+          <article class="role__card" aria-labelledby="role-2">
+            <p class="role__when"><time datetime="2023-01">01/2023</time> – <time datetime="2023-03">03/2023</time> · Chennai</p>
+            <h3 id="role-2" class="role__title">.NET Full Stack &amp; Angular, implant training</h3>
+            <p class="role__org">Aspire Systems</p>
+            <ul class="role__points">
+              <li>Hands-on training in .NET full-stack development and Angular front-end development, covering scalable architecture and professional workplace practices.</li>
+            </ul>
+          </article>
+        </li>
+        <li class="role reveal">
+          <article class="role__card" aria-labelledby="role-3">
+            <p class="role__when"><time datetime="2019-05">05/2019</time> – <time datetime="2020-06">06/2020</time> · Coimbatore</p>
+            <h3 id="role-3" class="role__title">System Engineer, L1 Support</h3>
+            <p class="role__org">Cognizant Technology Solutions</p>
+            <ul class="role__points">
+              <li>Provided L1 technical support: troubleshooting, ticket management and problem resolution for end users.</li>
+              <li>Kept support running smoothly through efficient escalation and resolution within SLA timelines.</li>
+            </ul>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. EDUCATION, CERTIFICATIONS & ACHIEVEMENTS -->
+  <section id="education" class="section" aria-labelledby="education-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__index reveal">06 education</p>
+        <h2 id="education-title" class="section-head__title reveal-wipe">Education &amp; certifications.</h2>
+      </header>
+      <div class="edu__grid">
+        <article class="edu-card reveal" aria-labelledby="edu-h">
+          <h3 id="edu-h" class="edu-card__kicker">Education</h3>
+          <ul class="entries">
+            <li class="entry"><h4 class="entry__title">B.Tech, Information Technology</h4><p class="entry__meta">Sri Ramakrishna Engineering College, Coimbatore · 2020 – 2023 · CGPA: 7.72</p></li>
+            <li class="entry"><h4 class="entry__title">Diploma, Computer Science Engineering</h4><p class="entry__meta">Sri Ramakrishna Polytechnic College, Coimbatore · 2016 – 2019 · Percentage: 75%</p></li>
+          </ul>
+        </article>
+        <article class="edu-card reveal" aria-labelledby="cert-h">
+          <h3 id="cert-h" class="edu-card__kicker">Certifications</h3>
+          <ul class="entries">
+            <li class="entry"><h4 class="entry__title">Fundamentals of Terraform on Azure</h4><p class="entry__meta">Microsoft</p></li>
+            <li class="entry"><h4 class="entry__title">Introduction to Infrastructure as Code using Terraform</h4><p class="entry__meta">Microsoft</p></li>
+          </ul>
+        </article>
+        <article class="edu-card reveal" aria-labelledby="ach-h">
+          <h3 id="ach-h" class="edu-card__kicker">Achievements</h3>
+          <ul class="entries">
+            <li class="entry"><h4 class="entry__title">1st prize, national-level project presentation</h4><p class="entry__meta">“Smart Way Customer Billing Android App”</p></li>
+            <li class="entry"><h4 class="entry__title">2nd prize, state-level project presentation</h4><p class="entry__meta">“Vehicle Control System Using Bluetooth”</p></li>
+            <li class="entry"><h4 class="entry__title">1st prize, inter-college PPT presentation</h4><p class="entry__meta">“Mixed Reality”</p></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT -->
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact__panel">
+        <header class="section-head">
+          <p class="section-head__index reveal">07 contact</p>
+          <h2 id="contact-title" class="contact__title reveal-wipe">Need it built end to end? Let’s talk.</h2>
+        </header>
+        <a class="contact__mail" href="mailto:vetrikarthikeyan3@gmail.com">vetrikarthikeyan3@gmail.com</a>
+        <ul class="contact__list">
+          <li class="contact__item"><span class="contact__label">Phone</span><a class="contact__link" href="tel:+918428844373">+91 84288 44373</a></li>
+          <li class="contact__item"><span class="contact__label">LinkedIn</span><a class="contact__link" href="https://linkedin.com/in/vetrikarthikeyan" rel="noopener">linkedin.com/in/vetrikarthikeyan</a></li>
+          <li class="contact__item"><span class="contact__label">GitHub</span><a class="contact__link" href="https://github.com/Vetri-Karthikeyan" rel="noopener">github.com/Vetri-Karthikeyan</a></li>
+          <li class="contact__item"><span class="contact__label">Layera</span><a class="contact__link" href="https://layera-ems-demo.netlify.app/" rel="noopener">layera-ems-demo.netlify.app</a></li>
+          <li class="contact__item"><span class="contact__label">Location</span><span>Coimbatore, India</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner container">
+    <p>© 2026 Vetri Karthikeyan. Built by hand in HTML, CSS and vanilla JS.</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+/* Progressive enhancement only: menu, active nav, scroll-FX fallback, pointer tilt, Layera demo. */
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mqFine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const mqDesktopNav = window.matchMedia('(min-width: 64em)');
+  const mqStack = window.matchMedia('(min-width: 64em) and (min-height: 60em)');
+  const hasNativeTimelines = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'));
+  const clamp01 = (n) => Math.min(1, Math.max(0, n));
+
+  root.classList.add('js');
+
+  /* ---------- Accessible mobile menu ---------- */
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  function setMenu(open, returnFocus) {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+    if (!open && returnFocus) toggle.focus();
+  }
+  toggle.addEventListener('click', () => setMenu(!isOpen(), false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) setMenu(false, true); });
+  nav.addEventListener('click', (e) => { if (e.target.closest('a') && !mqDesktopNav.matches) setMenu(false, false); });
+  document.addEventListener('click', (e) => { if (isOpen() && !nav.contains(e.target) && !toggle.contains(e.target)) setMenu(false, false); });
+  mqDesktopNav.addEventListener('change', () => setMenu(false, false));
+
+  /* ---------- Active nav state ---------- */
+  const links = new Map();
+  nav.querySelectorAll('a[href^="#"]').forEach((a) => links.set(a.getAttribute('href').slice(1), a));
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      const link = links.get(entry.target.id);
+      if (link) link.setAttribute('aria-current', 'true');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach((s) => navObserver.observe(s));
+
+  /* ---------- Layera demo: a promise-based dialog, mirroring layera.open() / layera.confirm() ---------- */
+  const demo = document.querySelector('[data-demo]');
+  const dialog = document.getElementById('layera-dialog');
+  if (demo && dialog && typeof dialog.showModal === 'function') {
+    const out = demo.querySelector('[data-demo-out]');
+    const titleEl = dialog.querySelector('#layera-dialog-title');
+    const bodyEl = dialog.querySelector('#layera-dialog-body');
+    const cancelBtn = dialog.querySelector('[data-dialog-cancel]');
+    const okBtn = dialog.querySelector('[data-dialog-ok]');
+
+    const show = ({ title, body, ok = 'OK', cancel = null }) => new Promise((resolve) => {
+      const opener = document.activeElement;
+      titleEl.textContent = title;
+      bodyEl.textContent = body;
+      okBtn.textContent = ok;
+      cancelBtn.hidden = !cancel;
+      if (cancel) cancelBtn.textContent = cancel;
+      dialog.returnValue = '';
+      dialog.addEventListener('close', () => {
+        if (opener && typeof opener.focus === 'function') opener.focus();
+        resolve(dialog.returnValue === 'true');
+      }, { once: true });
+      dialog.showModal();
+      okBtn.focus();
+    });
+    const layera = {
+      confirm: (opts) => show({ ok: 'Confirm', cancel: 'Cancel', ...opts }),
+    };
+
+    const compare = document.getElementById('layera-compare');
+    const tabs = Array.from(compare.querySelectorAll('[role="tab"]'));
+    function selectTab(tab, focus) {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => selectTab(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        selectTab(tabs[to], true);
+      });
+    });
+    const openCompare = (key) => new Promise((resolve) => {
+      const opener = document.activeElement;
+      const tab = tabs.find((t) => t.dataset.key === key) || tabs[0];
+      selectTab(tab, false);
+      compare.addEventListener('close', () => {
+        if (opener && typeof opener.focus === 'function') opener.focus();
+        resolve();
+      }, { once: true });
+      compare.showModal();
+      tab.focus();
+    });
+    demo.querySelectorAll('[data-compare]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        out.textContent = 'await layera.open(…).result() …';
+        await openCompare(btn.dataset.compare);
+        out.textContent = '→ layera.open() resolved: closed';
+      });
+    });
+    demo.querySelector('[data-demo-confirm]').addEventListener('click', async () => {
+      out.textContent = 'await layera.confirm() …';
+      const ok = await layera.confirm({ title: 'Delete this order?', body: 'The promise resolves to true or false, depending on your choice.' });
+      out.textContent = '→ layera.confirm() resolved: ' + ok;
+    });
+    demo.hidden = false;
+  }
+
+  /* ---------- Scroll FX fallback (browsers without scroll-driven animations) ---------- */
+  const progressEls = Array.from(document.querySelectorAll('[data-progress]'));
+  const cases = Array.from(document.querySelectorAll('.case'));
+  const shapes = Array.from(document.querySelectorAll('.backdrop .shape'));
+  const bar = document.querySelector('.progress__bar');
+  const revealEls = Array.from(document.querySelectorAll('.reveal, .reveal-wipe, .skill'));
+  const steps = Array.from(document.querySelectorAll('.step'));
+  let ticking = false;
+  let revealObserver = null;
+  let stepObserver = null;
+
+  function update() {
+    ticking = false;
+    const vh = window.innerHeight;
+    const scrollY = window.scrollY;
+    const maxScroll = root.scrollHeight - vh;
+
+    // Read phase
+    const progress = progressEls.map((el) => {
+      const r = el.getBoundingClientRect();
+      if (el.dataset.progress === 'center') return clamp01((vh / 2 - r.top) / Math.max(1, r.height));
+      // Mirrors CSS `contain` range for subjects taller or shorter than the viewport
+      return r.height > vh
+        ? clamp01(-r.top / (r.height - vh))
+        : clamp01((vh - r.bottom) / Math.max(1, vh - r.height));
+    });
+    const stacking = mqStack.matches;
+    const covers = cases.map((c, i) => {
+      const next = cases[i + 1];
+      if (!stacking || !next) return 0;
+      const r = next.getBoundingClientRect();
+      return clamp01((vh - r.top) / Math.max(1, r.height));
+    });
+
+    // Write phase
+    progressEls.forEach((el, i) => el.style.setProperty('--p', progress[i].toFixed(4)));
+    cases.forEach((c, i) => c.style.setProperty('--cover', covers[i].toFixed(4)));
+    bar.style.setProperty('--scroll', clamp01(scrollY / Math.max(1, maxScroll)).toFixed(4));
+    shapes.forEach((s) => {
+      const rate = parseFloat(s.style.getPropertyValue('--rate')) || 0;
+      s.style.setProperty('--shift', (-scrollY * rate * 0.4).toFixed(1) + 'px');
+    });
+  }
+  const requestUpdate = () => { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } };
+
+  function enableFallback() {
+    root.classList.add('fx-js');
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+    const vh = window.innerHeight;
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-in'); revealObserver.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach((el) => {
+      if (el.getBoundingClientRect().top > vh) { el.classList.add('is-pending'); revealObserver.observe(el); }
+    });
+    stepObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle('is-active', entry.isIntersecting));
+    }, { rootMargin: '-40% 0px -40% 0px' });
+    steps.forEach((s) => stepObserver.observe(s));
+    update();
+  }
+  function disableFallback() {
+    root.classList.remove('fx-js');
+    window.removeEventListener('scroll', requestUpdate);
+    window.removeEventListener('resize', requestUpdate);
+    if (revealObserver) revealObserver.disconnect();
+    if (stepObserver) stepObserver.disconnect();
+    revealEls.forEach((el) => el.classList.remove('is-pending', 'is-in'));
+    steps.forEach((s) => s.classList.remove('is-active'));
+    progressEls.forEach((el) => el.style.removeProperty('--p'));
+    cases.forEach((c) => c.style.removeProperty('--cover'));
+    shapes.forEach((s) => s.style.removeProperty('--shift'));
+    bar.style.removeProperty('--scroll');
+  }
+
+  /* ---------- Cursor-reactive depth (desktop pointers only) ---------- */
+  const tiltMax = parseFloat(getComputedStyle(root).getPropertyValue('--tilt-max')) || 8;
+  const hero = document.querySelector('.hero');
+  const stage = document.querySelector('.scene__stage');
+  const cards = Array.from(document.querySelectorAll('[data-tilt]'));
+  const sceneTilt = { x: 0, y: 0, tx: 0, ty: 0, raf: 0 };
+
+  function stepSceneTilt() {
+    sceneTilt.x += (sceneTilt.tx - sceneTilt.x) * 0.12;
+    sceneTilt.y += (sceneTilt.ty - sceneTilt.y) * 0.12;
+    stage.style.setProperty('--tx', sceneTilt.x.toFixed(2));
+    stage.style.setProperty('--ty', sceneTilt.y.toFixed(2));
+    const settled = Math.abs(sceneTilt.tx - sceneTilt.x) < 0.01 && Math.abs(sceneTilt.ty - sceneTilt.y) < 0.01;
+    sceneTilt.raf = settled ? 0 : window.requestAnimationFrame(stepSceneTilt);
+  }
+  function onHeroMove(e) {
+    sceneTilt.tx = ((e.clientX / window.innerWidth) - 0.5) * 2 * tiltMax;
+    sceneTilt.ty = -((e.clientY / window.innerHeight) - 0.5) * 2 * tiltMax;
+    if (!sceneTilt.raf) sceneTilt.raf = window.requestAnimationFrame(stepSceneTilt);
+  }
+  function onHeroLeave() {
+    sceneTilt.tx = 0; sceneTilt.ty = 0;
+    if (!sceneTilt.raf) sceneTilt.raf = window.requestAnimationFrame(stepSceneTilt);
+  }
+  function onCardMove(e) {
+    const card = e.currentTarget;
+    const r = card.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width - 0.5) * tiltMax;
+    const y = -((e.clientY - r.top) / r.height - 0.5) * tiltMax;
+    window.requestAnimationFrame(() => {
+      card.style.setProperty('--rx', x.toFixed(2));
+      card.style.setProperty('--ry', y.toFixed(2));
+    });
+  }
+  function onCardLeave(e) {
+    e.currentTarget.style.removeProperty('--rx');
+    e.currentTarget.style.removeProperty('--ry');
+  }
+  let tiltOn = false;
+  function enableTilt() {
+    if (tiltOn) return;
+    tiltOn = true;
+    hero.addEventListener('pointermove', onHeroMove, { passive: true });
+    hero.addEventListener('pointerleave', onHeroLeave, { passive: true });
+    cards.forEach((c) => {
+      c.addEventListener('pointermove', onCardMove, { passive: true });
+      c.addEventListener('pointerleave', onCardLeave, { passive: true });
+    });
+  }
+  function disableTilt() {
+    if (!tiltOn) return;
+    tiltOn = false;
+    hero.removeEventListener('pointermove', onHeroMove);
+    hero.removeEventListener('pointerleave', onHeroLeave);
+    cards.forEach((c) => {
+      c.removeEventListener('pointermove', onCardMove);
+      c.removeEventListener('pointerleave', onCardLeave);
+      c.style.removeProperty('--rx');
+      c.style.removeProperty('--ry');
+    });
+    if (sceneTilt.raf) window.cancelAnimationFrame(sceneTilt.raf);
+    Object.assign(sceneTilt, { x: 0, y: 0, tx: 0, ty: 0, raf: 0 });
+    stage.style.removeProperty('--tx');
+    stage.style.removeProperty('--ty');
+  }
+
+  /* ---------- Motion preference: react live to changes ---------- */
+  let fallbackOn = false;
+  function applyMotion() {
+    const motionOK = !mqReduce.matches;
+    const wantFallback = motionOK && !hasNativeTimelines;
+    if (wantFallback && !fallbackOn) { enableFallback(); fallbackOn = true; }
+    if (!wantFallback && fallbackOn) { disableFallback(); fallbackOn = false; }
+    if (motionOK && mqFine.matches) enableTilt(); else disableTilt();
+  }
+  mqReduce.addEventListener('change', applyMotion);
+  mqFine.addEventListener('change', applyMotion);
+  mqStack.addEventListener('change', () => { if (fallbackOn) requestUpdate(); });
+  applyMotion();
+})();
+</script>
+</body>
+</html>
